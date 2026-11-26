@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1b">
+  <title>HYPEVERSE × INFINITY GAMING</title>
+  <style>
+    :root{color-scheme:dark;--bg:#100d1b;--panel:#1b1728;--line:#ffffff1a;--text:#f7f3ff;--muted:#aaa2ba;--purple:#a879ff;--cyan:#6ee7ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -30%,#522c7966,transparent 55%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .bar{min-height:78px;padding:12px clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);background:#100d1bf2;position:relative;z-index:2}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}.mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #a879ff80;border-radius:14px;background:linear-gradient(140deg,#a879ff30,#6ee7ff18);font-weight:900;color:#dbc5ff}.brand strong{display:block;font-size:15px;letter-spacing:.09em}.brand small{color:var(--muted);font-size:11px}
+    nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.tab{border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:var(--panel);color:var(--muted);font:inherit;font-weight:700;cursor:pointer;transition:.2s}.tab:hover{border-color:#a879ff90;color:var(--text)}.tab[aria-selected=true]{background:linear-gradient(135deg,#8d54e7,#6132a8);border-color:#c19cff;color:white;box-shadow:0 5px 24px #8d54e733}
+    main{height:calc(100dvh - 78px);min-height:480px}.app{display:none;width:100%;height:100%;border:0;background:#fff}.app.active{display:block}
+    @media(max-width:620px){.bar{align-items:flex-start;flex-direction:column;padding:11px 14px;gap:10px}.brand{gap:9px}.mark{width:36px;height:36px}nav{width:100%;justify-content:stretch}.tab{flex:1;padding:9px 10px;font-size:12px}main{height:calc(100dvh - 112px);min-height:420px}}
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#inicio" aria-label="HYPEVERSE e INFINITY GAMING">
+      <span class="mark">H×I</span>
+      <span><strong>HYPEVERSE × INFINITY</strong><small>Entretenimiento, juegos y comunidad</small></span>
+    </a>
+    <nav aria-label="Secciones principales" role="tablist">
+      <button class="tab" id="tab-hype" role="tab" aria-controls="view-hype" aria-selected="true">✦ HYPEVERSE</button>
+      <button class="tab" id="tab-infinity" role="tab" aria-controls="view-infinity" aria-selected="false">🎮 INFINITY GAMING</button>
+    </nav>
+  </header>
+  <main>
+    <iframe class="app active" id="view-hype" title="HYPEVERSE: catálogo y reseñas" src="./hypeverse/index.html"></iframe>
+    <iframe class="app" id="view-infinity" title="INFINITY GAMING: eventos y torneos" src="./infinity-gaming-live-v3.html" loading="lazy"></iframe>
+  </main>
+  <script>
+    const tabs=[...document.querySelectorAll('[role="tab"]')];
+    const views=[document.querySelector('#view-hype'),document.querySelector('#view-infinity')];
+    function selectView(index){tabs.forEach((tab,i)=>{const selected=i===index;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;views[i].classList.toggle('active',selected)});}
+    tabs.forEach((tab,index)=>tab.addEventListener('click',()=>selectView(index)));
+    document.querySelector('nav').addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight'].includes(event.key))return;event.preventDefault();const current=tabs.findIndex(tab=>tab.getAttribute('aria-selected')==='true');const next=(current+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;selectView(next);tabs[next].focus()});
+  </script>
+</body>
+</html>
