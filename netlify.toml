@@ -1,0 +1,5 @@
+# Static HTML/CSS/JS site with no build step.
+# The site's files live in the HYPEVERSE-INFINITY/ folder, which is published as-is.
+[build]
+  command = ""
+  publish = "HYPEVERSE-INFINITY"
